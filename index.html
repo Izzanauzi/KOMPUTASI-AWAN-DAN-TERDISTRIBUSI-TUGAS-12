@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartStore — Sales &amp; Inventory Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login-view">
+    <div class="login-wrapper">
+      <form id="login-form" class="login-box">
+        <div class="brand-row">
+          <div class="brand-mark">S</div>
+          <div>
+            <h1>SmartStore</h1>
+            <p>Sign in to manage sales and stock.</p>
+          </div>
+        </div>
+        <label>Username <input id="username" placeholder="Enter username" required autofocus></label>
+        <label>Password <input id="password" type="password" placeholder="Enter password" required></label>
+        <button class="btn full" type="submit">Sign in</button>
+        <div class="demo-creds">
+          <div><b>Admin:</b> <code>admin</code> / <code>admin123</code></div>
+          <div><b>Cashier:</b> <code>kasir</code> / <code>kasir123</code></div>
+        </div>
+        <div id="login-error" class="error"></div>
+        <div class="login-footer">
+          <button type="button" class="auth-toggle" id="to-register">Register cashier account</button>
+          <a href="profil.html" class="profile-pill">Profil Anggota &rarr;</a>
+        </div>
+      </form>
+
+      <form id="register-form" class="login-box" hidden>
+        <div class="brand-row">
+          <div class="brand-mark">S</div>
+          <div>
+            <h1>Register Cashier</h1>
+            <p>Create a new cashier account for SmartStore.</p>
+          </div>
+        </div>
+        <label>Username <input id="reg-username" placeholder="Choose username" required></label>
+        <label>Password <input id="reg-password" type="password" placeholder="Choose password" required></label>
+        <button class="btn full" type="submit">Create Account</button>
+        <div id="register-error" class="error"></div>
+        <div class="login-footer">
+          <button type="button" class="auth-toggle" id="to-login">&larr; Back to sign in</button>
+          <a href="profil.html" class="profile-pill">Profil Anggota &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-view" hidden>
+    <aside>
+      <div class="aside-brand">
+        <div class="brand-mark sm">S</div>
+        <h2>SmartStore</h2>
+      </div>
+      <nav id="nav"></nav>
+      <div class="aside-extra">
+        <a class="nav-link-card" href="profil.html">
+          <span>Profil Anggota</span>
+          <small>Tim Kelompok</small>
+        </a>
+      </div>
+      <div class="user">
+        <span id="user-label"></span>
+        <div class="user-actions">
+          <button class="link" id="reset-demo" title="Reset data to initial seed">Reset data</button>
+          <button class="link" id="logout">Sign out</button>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <h1 id="page-title"></h1>
+        <div id="page-actions"></div>
+      </header>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <dialog id="dlg"><form id="dlg-form" method="dialog"></form></dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
